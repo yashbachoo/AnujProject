@@ -250,8 +250,6 @@ body {
   }
   
   
-
-  
   .golux-search {
     position: relative;
   }
@@ -273,6 +271,50 @@ body {
     font-size: 18px;
     color: #333;
   }
+
+  /* navbar */
+
+  .golux-navbar-menu {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .golux-navbar-item {
+    list-style: none;
+  }
+  
+  .golux-navbar-link {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    position: relative;
+    transition: 0.3s ease;
+  }
+  
+  /* Hover underline animation */
+  .golux-navbar-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: #7EC3E6;
+    transition: 0.3s ease;
+  }
+  
+  .golux-navbar-link:hover::after {
+    width: 100%;
+  }
+  
+
+
+
+
+
   
 
 
