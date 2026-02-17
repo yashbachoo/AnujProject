@@ -1,0 +1,338 @@
+body {
+    margin: 0;
+}
+
+.hero-section {
+    width: 100%;
+    height: 100vh; 
+    background-image: url('HomeImage.jpg');
+    background-size: cover;       
+    background-position: center;  
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.ButtonContainer{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+
+    padding-right: 100px;
+    padding-bottom: 80px;
+
+}
+
+
+.BookNow {
+    background: linear-gradient(90deg, #7ec3e6bd, #6fc1edc0);
+    font-family: sans-serif;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 26px;
+    color: white;
+    padding: 20px;
+    border-radius: 26px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.2s ease-in-out;
+    border: none;
+    cursor: pointer;
+}
+
+.BookNow:hover{
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+
+
+/* Go Lux page */
+.MainContainer{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.SubContainer{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+}
+
+.col-1{
+    height: 100vh;
+    width: 50%;
+}
+
+.col-2{
+    height: 100vh;
+    width: 50%;
+}
+
+.imagegolux{
+    height: 100vh;
+    width: 100%;
+}
+
+
+
+
+/* BLUE BACKGROUND PANEL */
+.panel {
+    height: 100vh;
+    background: linear-gradient(180deg, #0b1e46, #081733);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-family: Arial, sans-serif;
+  }
+  
+
+  
+  /* WHITE CARD */
+  .card {
+    background: #efefef;
+    margin-left: 20px;
+    margin-right: 20px;
+    width: 650px;
+    height: 200px;
+    border-radius: 30px;
+    text-align: center;
+    padding: 50px 20px 40px;
+    position: relative;
+  }
+  
+  /* TOP TABS */
+  .tabs {
+    position: absolute;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 80px;
+  }
+  
+  .tab {
+    background: #efefef;
+    padding-top: 30px;
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-bottom: 50px;
+    border-radius: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #081733;
+  }
+  
+  /* TITLE */
+  .card{
+    font-size: 64px;
+    font-family: Georgia, serif;
+    color: #24344a;
+    letter-spacing: 2px;
+  }
+  
+  /* SUBTITLE */
+  .card {
+    margin-top: 10px;
+    font-size: 20px;
+    color: #666;
+  }
+
+
+  .goluxtext{
+    font-size: 80px;
+    color: #081733;
+    padding: 0;
+  }
+
+  .subhead{
+    font-size: 20px;
+    color: black;
+
+  }
+
+  .tab:hover{
+    transform: translateY(-15px);
+    transition: all 0.5s ease;
+}
+
+
+
+/* Hotel page */
+
+/* ================= TOP SECTION ================= */
+
+/* ================= NAVBAR ================= */
+
+.golux-navbar {
+    background: #1f2f46;
+    height: 80px;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* BRAND */
+  
+  .golux-navbar-brand {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  
+  /* MENU */
+  
+  .golux-navbar-menu {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .golux-navbar-link {
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s ease;
+  }
+  
+  /* Hover underline animation */
+  
+  .golux-navbar-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: #7EC3E6;
+    transition: 0.3s ease;
+  }
+  
+  .golux-navbar-link:hover::after {
+    width: 100%;
+  }
+  
+  /* SEARCH */
+  
+  .golux-navbar-search-wrapper {
+    position: relative;
+  }
+  
+  .golux-navbar-search {
+    padding: 10px 45px 10px 20px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    width: 240px;
+    font-size: 14px;
+  }
+  
+  .golux-navbar-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #333;
+    pointer-events: none;
+  }
+  
+  
+
+  
+  .golux-search {
+    position: relative;
+  }
+  
+  .golux-search input {
+    padding: 15px 50px 15px 25px;
+    border-radius: 40px;
+    border: none;
+    outline: none;
+    width: 300px;
+    font-size: 16px;
+  }
+  
+  .golux-search-icon {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #333;
+  }
+  
+
+
+
+
+.golux-container {
+    height: 80vh;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: 40px;
+    background-color: #a9bed6;
+  }
+  
+  .golux-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+  }
+  
+  .golux-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .golux-card:hover {
+    transform: translateY(-8px);
+  }
+  
+  .golux-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  
+  .golux-card h3 {
+    margin: 15px 0 5px;
+  }
+  
+  .golux-score {
+    font-weight: bold;
+    color: #0077b6;
+    margin-bottom: 15px;
+  }
+  
+  .golux-button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 15px;
+    background: #7EC3E6;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  
+  .golux-button:hover {
+    background: #5baed6;
+  }
+  

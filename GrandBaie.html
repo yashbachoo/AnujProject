@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="Home.css">
+
+<title>Hotel Details</title>
+
+<style>
+body{
+    padding: 0;
+    margin: 0;
+}
+/* ================== TOP TABS ================== */
+
+.top-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 120px;
+  width: 50%;
+}
+
+.tab {
+  background: #243553;
+  color: white;
+  padding: 25px 60px;
+  border-radius: 40px 40px 0 0;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.tab:hover {
+  background: #1b2a44;
+}
+
+/* ================== MAIN SECTION ================== */
+
+.main-section {
+  display: flex;
+
+}
+
+/* LEFT BLUE SECTION */
+
+.facilities-header{
+    padding-left: 20px;
+}
+
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #243553;
+    color: white;
+    width: 50%;
+    border-bottom-right-radius: 10px;
+}
+
+.left-panel h1 {
+  font-size: 60px;
+  font-style: italic;
+}
+
+/* FACILITIES */
+
+.facilities {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.facility {
+  text-align: center;
+  width: 120px;
+}
+
+.circle {
+  width: 70px;
+  height: 70px;
+  background: #8b5e3c;
+  border-radius: 50%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.facility p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ================== RIGHT IMAGE GRID ================== */
+
+.right-panel {
+  width: 45%;
+  padding-left: 40px;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.image-grid img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+</style>
+</head>
+<body>
+
+    <div class="golux-topbar">
+        <div class="golux-tabs">
+    
+          <div class="golux-tab">HOTEL</div>
+          <div class="golux-tab">TRANSPORT</div>
+          
+        </div>
+      
+        <div class="golux-search">
+          <input type="text" id="golux-searchInput" placeholder="Search hotel...">
+          <span class="golux-search-icon">&#128269;</span>
+        </div>
+      </div>
+
+
+<!-- TOP TABS -->
+<div class="top-tabs">
+  <div class="tab">HOTEL</div>
+  <div class="tab">PRICE LIST</div>
+  <div class="tab">BOOKING</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-section">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <h1 class="facilities-header">OUR FACILITIES</h1>
+
+    <div class="facilities">
+
+      <div class="facility">
+        <div class="circle">🏊</div>
+        <p>POOL</p>
+      </div>
+
+      <div class="facility">
+        <div class="circle">❄️</div>
+        <p>AC</p>
+      </div>
+
+      <div class="facility">
+        <div class="circle">🛎️</div>
+        <p>24-HOUR<br>FRONT DESK</p>
+      </div>
+
+      <div class="facility">
+        <div class="circle">🍽️</div>
+        <p>RESTAURANT</p>
+      </div>
+
+      <div class="facility">
+        <div class="circle">🅿️</div>
+        <p>PARKING</p>
+      </div>
+
+      <div class="facility">
+        <div class="circle">📶</div>
+        <p>WIFI</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="image-grid">
+      <img src="HotelImages/GrandBaie.jpg">
+      <img src="HotelImages/Tamassa.jpeg">
+      <img src="HotelImages/Constance.jpeg">
+      <img src="HotelImages/oberoi.jpeg">
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

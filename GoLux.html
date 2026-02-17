@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Home.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="MainContainer">
+        <div class="SubContainer">
+            <!-- Colon 1 -->
+            <div class="col-1">
+                <img src="GoLux1.jpeg" alt="golux" class="imagegolux">
+
+            </div>
+
+            <!-- Colon 2 -->
+            <div class="col-2">
+                <div class="panel">                  
+                  <div class="card">
+                    <div class="tabs">
+                      <div class="tab" id="hotelTab">HOTEL</div>
+                      <div class="tab" id="transportTab">TRANSPORT</div>
+                    </div>
+                    <div class="goluxtext"><p>GO LUX</p></div>
+                    <p id="subhead">Where Luxury meets travel</p>
+                  </div>
+                </div>
+              </div>
+              
+
+        </div>
+    </div>
+    <script>
+        document.getElementById("hotelTab").addEventListener("click", function() {
+            window.location.href = "Hotel.html";
+        });
+
+        document.getElementById("transportTab").addEventListener("click", function() {
+            window.location.href = "Transport.html";
+        });
+    </script>
+
+</body>
+</html>
