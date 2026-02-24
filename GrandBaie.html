@@ -3,54 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
 <link rel="stylesheet" href="Home.css">
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 <title>Hotel Details</title>
 
 <style>
-body{
-    padding: 0;
-    margin: 0;
-}
-/* ================== TOP TABS ================== */
 
-.top-tabs {
+/* ================== TOP TABS ================== */
+.HotelName{
+  color: #f2f2f2;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif
+}
+.tab-section {
+  width: 100%;
+}
+
+/* ===== TAB BUTTONS ===== */
+.tab-buttons {
   display: flex;
   justify-content: center;
-  gap: 30px;
-  margin-top: 120px;
-  width: 50%;
+  gap: 40px;
+  background: #f2f2f2;
+  padding-top: 40px;
 }
 
-.tab {
-  background: #243553;
+.tab-btn {
+  background: #2f3f5f;
   color: white;
+  border: none;
   padding: 25px 60px;
-  border-radius: 40px 40px 0 0;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: bold;
+  border-radius: 40px 40px 0 0;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: 0.3s;
 }
 
-.tab:hover {
-  background: #1b2a44;
+.tab-btn:hover {
+  opacity: 0.85;
 }
 
-/* ================== MAIN SECTION ================== */
+.tab-btn.active {
+  background: #2f3f5f;
+}
 
-.main-section {
+/* ================== CONTENT ROW ================== */
+
+.tab-container {
+  background: #2f3f5f;
+  padding: 60px 40px;
+  min-height: 400px;
+  color: rgb(0, 0, 0);
+}
+
+/* Each tab hidden by default */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Only facilities uses two columns */
+.two-column-layout {
   display: flex;
-
+  flex-wrap: wrap;
 }
 
-/* LEFT BLUE SECTION */
-
-.facilities-header{
-    padding-left: 20px;
+.left-panel,
+.right-panel {
+  flex: 1;
+  min-width: 320px;
 }
+
+.right-panel {
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Hide all tab content */
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+
+/* ===== Booking tab two-column layout ===== */
+.booking-placeholder + .right-panel {
+  flex: 1;           /* 50% width */
+  min-width: 0;      /* prevents overflow */
+}
+
+.booking-placeholder {
+  flex: 1;           /* 50% width */
+  min-width: 0;
+}
+
+/* Ensure parent flex container */
+#booking .two-column-layout {
+  display: flex;
+  gap: 0px;          /* optional spacing between form and image */
+  flex-wrap: wrap;    /* responsive */
+}
+
+#booking .right-panel img {
+  width: 100%;        /* fills its 50% container */
+  height: 500px;
+}
+
+@media (max-width: 768px) {
+  #booking .two-column-layout {
+    flex-direction: column;
+  }
+
+  #booking .right-panel img {
+    max-height: 350px;
+  }
+}
+
+/* ================== SLIDESHOW ================== */
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  animation: fade 0.5s ease-in-out;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ================== FACILITIES ================== */
 
 .left-panel {
     display: flex;
@@ -58,16 +158,15 @@ body{
     justify-content: center;
     background: #243553;
     color: white;
-    width: 50%;
+    width: 100%;
     border-bottom-right-radius: 10px;
+    padding: 30px;
 }
 
 .left-panel h1 {
   font-size: 60px;
   font-style: italic;
 }
-
-/* FACILITIES */
 
 .facilities {
   display: flex;
@@ -97,12 +196,7 @@ body{
   font-size: 14px;
 }
 
-/* ================== RIGHT IMAGE GRID ================== */
-
-.right-panel {
-  width: 45%;
-  padding-left: 40px;
-}
+/* ================== IMAGE GRID ================== */
 
 .image-grid {
   display: grid;
@@ -116,103 +210,584 @@ body{
   object-fit: cover;
 }
 
+/* ================== RESPONSIVE ================== */
+
+@media (max-width: 992px) {
+
+  .tab-container {
+    flex-direction: column;
+  }
+
+  .right-panel {
+    padding-left: 0;
+    margin-top: 40px;
+  }
+
+  .tab-buttons {
+    gap: 15px;
+  }
+
+  .tab-btn {
+    padding: 15px 25px;
+    font-size: 16px;
+  }
+
+  .left-panel h1 {
+    font-size: 40px;
+  }
+
+  .facilities {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .facility {
+    width: 100px;
+  }
+
+  .image-grid img {
+    height: 160px;
+  }
+}
+
+
+
+/* ================== OFFCANVAS SIDEBAR ================== */
+.my-offcanvas {
+  position: fixed;
+  top: 0;
+  right: -400px; /* hidden by default */
+  width: 350px;
+  height: 100%;
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  padding: 20px;
+  box-shadow: -4px 0 15px rgba(0,0,0,0.3);
+  transition: right 0.3s ease;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+.my-offcanvas.active {
+  right: 0;
+}
+
+.my-offcanvas h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.my-offcanvas p {
+  margin-bottom: 10px;
+}
+
+.my-offcanvas button {
+  background: #8b5e3c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.offcanvas-close {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tab-section, .tab-container, .tab-content {
+  overflow: visible;
+}
+
 </style>
 </head>
 <body>
 
     <!-- Top Navigation Section -->
-    <nav class="golux-navbar">
+    <nav class="navbar navbar-expand-lg golux-navbar">
+      <div class="container-fluid">
+    
+        <!-- Brand -->
+        <a class="navbar-brand golux-navbar-brand" href="#">GoLux</a>
+    
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#goluxNavbar"
+          aria-controls="goluxNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+    
+        <!-- Menu + Search -->
+        <div class="collapse navbar-collapse" id="goluxNavbar">
+    
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link golux-navbar-link" href="Home.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link golux-navbar-link" href="Hotel.html">Hotel</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link golux-navbar-link" href="AboutUs.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link golux-navbar-link" href="transport.html">Transport</a>
+            </li>
 
-      <div class="golux-navbar-brand">
-        GoLux
+          </ul>
+    
+          <!-- Search -->
+          <form class="d-flex" id="golux-searchForm">
+            <input 
+              class="form-control golux-search-input"
+              type="search"
+              id="golux-searchInput"
+              placeholder="Search hotel..."
+            />
+            <button class="btn golux-search-btn" type="submit">
+              🔍
+            </button>
+          </form>
+    
+        </div>
       </div>
-    
-      <ul class="golux-navbar-menu">
-        <li class="golux-navbar-item">
-          <a href="Home.html" class="golux-navbar-link">Home</a>
-        </li>
-        <li class="golux-navbar-item">
-          <a href="Hotel.html" class="golux-navbar-link">Hotel</a>
-        </li>
-        <li class="golux-navbar-item">
-          <a href="booking.html" class="golux-navbar-link">Booking</a>
-        </li>
-        <li class="golux-navbar-item">
-          <a href="transport.html" class="golux-navbar-link">Transport</a>
-        </li>
-      </ul>
-      
-    
-      <div class="golux-search"> <input type="text" id="golux-searchInput" placeholder="Search hotel..."> 
-        <span class="golux-search-icon">&#128269;</span> </div> </div>
-    
     </nav>
 
 
-<!-- TOP TABS -->
-<div class="top-tabs">
-  <div class="tab">HOTEL</div>
-  <div class="tab">PRICE LIST</div>
-  <div class="tab">BOOKING</div>
-</div>
 
-<!-- MAIN CONTENT -->
-<div class="main-section">
 
-  <!-- LEFT PANEL -->
-  <div class="left-panel">
-    <h1 class="facilities-header">OUR FACILITIES</h1>
 
-    <div class="facilities">
 
-      <div class="facility">
-        <div class="circle"><i class="fa-regular fa-person-swimming" style="color: rgba(255, 255, 255, 1.00);"></i></div>
-        <p>POOL</p>
+    <section class="tab-section">
+
+      <!-- ================= TAB BUTTONS ================= -->
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="hotel">FACILITIES</button>
+        <button class="tab-btn" data-tab="RoomPrice">PRICE LIST</button>
+        <button class="tab-btn" data-tab="booking">BOOKING</button>
       </div>
+    
+    
+      <!-- ================= TAB CONTENT CONTAINER ================= -->
+      <div class="tab-container">
+    
+        <h1 class="HotelName">Lux Grand Baie</h1>
 
-      <div class="facility">
-        <div class="circle"><i class="fa-solid fa-snowflake" style="color: rgba(253, 253, 253, 1.00);"></i></div>
-        <p>AC</p>
-      </div>
+        <!-- ===================================================== -->
+        <!-- ================= FACILITIES TAB ===================== -->
+        <!-- ===================================================== -->
+        <div class="tab-content active" id="hotel">
+    
+          <div class="two-column-layout">
+    
+            <!-- LEFT SIDE -->
+            <div class="left-panel">
+              <h1>OUR FACILITIES</h1>
+    
+              <div class="facilities">
+                <div class="facility">
+                  <div class="circle"><i class="fa-solid fa-person-swimming"></i></div>
+                  <p>POOL</p>
+                </div>
+    
+                <div class="facility">
+                  <div class="circle"><i class="fa-solid fa-snowflake"></i></div>
+                  <p>AC</p>
+                </div>
+    
+                <div class="facility">
+                  <div class="circle"><i class="fa-solid fa-bell-concierge"></i></div>
+                  <p>24-HOUR<br>FRONT DESK</p>
+                </div>
+    
+                <div class="facility">
+                  <div class="circle"><i class="fa-solid fa-utensils"></i></div>
+                  <p>RESTAURANT</p>
+                </div>
+    
+                <div class="facility">
+                  <div class="circle"><i class="fa-solid fa-square-parking"></i></div>
+                  <p>PARKING</p>
+                </div>
+    
+                <div class="facility">
+                  <div class="circle"><i class="fa-solid fa-wifi"></i></div>
+                  <p>WIFI</p>
+                </div>
+              </div>
+            </div>
+    
+            <!-- RIGHT SIDE (ONLY FOR FACILITIES TAB) -->
+            <div class="right-panel">
+              <div class="image-grid">
+                <img src="HotelImages/GrandBaie.jpg">
+                <img src="HotelImages/Tamassa.jpeg">
+                <img src="HotelImages/Constance.jpeg">
+                <img src="HotelImages/oberoi.jpeg">
+              </div>
+            </div>
+    
+          </div>
+    
+        </div>
+    
+    
+        <!-- ===================================================== -->
+        <!-- ================= PRICE LIST TAB ==================== -->
+        <!-- ===================================================== -->
+        <div class="tab-content" id="RoomPrice">
+    
+          <div class="zxq-scroll-wrapper-9812">
+            <table class="zxq-booking-matrix-9812">
+              <thead>
+                <tr>
+                  <th>Accommodation Type</th>
+                  <th>Number of Guests</th>
+                  <th>Today's Price</th>
+                  <th>Your Choices</th>
+                  <th>Select Amount</th>
+                  <th>Reserve</th>
+                </tr>
+              </thead>
+    
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Lux* Junior Suite</strong><br>
+                    1 extra-large double bed<br>
+                    Air-conditioned suite with minibar
+                  </td>
+    
+                  <td>👤👤</td>
+    
+                  <td>
+                    <span class="zxq-old-price-9812">MUR 41,751</span><br>
+                    <strong>MUR 31,313</strong><br>
+                    <span class="zxq-discount-badge-9812">25% off</span>
+                  </td>
+    
+                  <td>
+                    ✔ Good breakfast<br>
+                    ✔ Includes parking + WiFi<br>
+                    ✖ Non-refundable
+                  </td>
+    
+                  <td>
+                    <input type="number" min="0" value="0" class="zxq-qty-input-9812">
+                  </td>
+    
+                  <td>
+                    <button class="zxq-reserve-btn-9812">I'll reserve</button>
+                  </td>
+                </tr>
 
-      <div class="facility">
-        <div class="circle">
-          <i class="fa-solid fa-bell-concierge" style="color: rgba(255, 255, 255, 1.00);"></i></div>
-        <p>24-HOUR<br>FRONT DESK</p>
-      </div>
 
-      <div class="facility">
-        <div class="circle">
-          <i class="fa-solid fa-utensils" style="color: rgba(255, 255, 255, 1.00);"></i></div>
-        <p>RESTAURANT</p>
-      </div>
+                <tr>
+                  <td>
+                    <strong>Lux* Junior Suite</strong><br>
+                    1 extra-large double bed<br>
+                    Air-conditioned suite with minibar
+                  </td>
+    
+                  <td>👤👤</td>
+    
+                  <td>
+                    <span class="zxq-old-price-9812">MUR 41,751</span><br>
+                    <strong>MUR 31,313</strong><br>
+                    <span class="zxq-discount-badge-9812">25% off</span>
+                  </td>
+    
+                  <td>
+                    ✔ Good breakfast<br>
+                    ✔ Includes parking + WiFi<br>
+                    ✖ Non-refundable
+                  </td>
+    
+                  <td>
+                    <input type="number" min="0" value="0" class="zxq-qty-input-9812">
+                  </td>
+    
+                  <td>
+                    <button class="zxq-reserve-btn-9812">I'll reserve</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-      <div class="facility">
-        <div class="circle">
-          <i class="fa-solid fa-square-parking" style="color: rgba(255, 255, 255, 1.00);"></i></div>
-        <p>PARKING</p>
-      </div>
+          
+    
+        </div>
+    
+    
+        <!-- ===================================================== -->
+        <!-- ================= BOOKING TAB ======================= -->
+        <!-- ===================================================== -->
+        <div class="tab-content" id="booking">
 
-      <div class="facility">
-        <div class="circle">
-          <i class="fa-solid fa-wifi" style="color: rgba(255, 255, 255, 1.00);"></i></div>
-        <p>WIFI</p>
+          <div class="two-column-layout">
+    
+          <!-- 🔵🔵🔵 PLACE YOUR THIRD TAB CONTENT HERE 🔵🔵🔵 -->
+          <!-- Example: Booking form, contact form, payment form, etc. -->
+    
+          <div class="booking-placeholder">
+            <form class="hotel-booking-form" id="hotelForm">
+              <h2>Hotel Booking</h2>
+            
+              <div class="hotel-row">
+                <div class="hotel-col-50 hotel-form-group">
+                  <input type="text" id="firstName" placeholder=" " required>
+                  <label for="firstName">First Name</label>
+                </div>
+                <div class="hotel-col-50 hotel-form-group">
+                  <input type="text" id="lastName" placeholder=" " required>
+                  <label for="lastName">Last Name</label>
+                </div>
+              </div>
+            
+              <div class="hotel-row">
+                <div class="hotel-col-50 hotel-form-group">
+                  <input type="email" id="email" placeholder=" " required>
+                  <label for="email">Email</label>
+                </div>
+                <div class="hotel-col-50 hotel-form-group">
+                  <input type="tel" id="phone" placeholder=" " required>
+                  <label for="phone">Phone</label>
+                </div>
+              </div>
+            
+              <div class="hotel-row">
+                <div class="hotel-col-50 hotel-form-group">
+                  <input type="date" id="checkin" placeholder=" " required>
+                  <label for="checkin">Check-in Date</label>
+                </div>
+                <div class="hotel-col-50 hotel-form-group">
+                  <input type="date" id="checkout" placeholder=" " required>
+                  <label for="checkout">Check-out Date</label>
+                </div>
+              </div>
+            
+              <div class="hotel-row">
+                <div class="hotel-col-50 hotel-form-group">
+                  <select id="guests" required>
+                    <option value="" disabled selected></option>
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                  </select>
+                  <label for="guests">Guests</label>
+                </div>
+                <div class="hotel-col-50 hotel-form-group">
+                  <select id="roomType" required>
+                    <option value="" disabled selected></option>
+                    <option value="standard">Standard Room</option>
+                    <option value="deluxe">Deluxe Room</option>
+                    <option value="suite">Suite</option>
+                  </select>
+                  <label for="roomType">Room Type</label>
+                </div>
+              </div>
+            
+              <div class="hotel-col-100 hotel-form-group">
+                <button type="submit">Calculate Price</button>
+              </div>
+            </form>
+            
+            
+          </div>
+          <div class="right-panel">
+              <img src="HotelImages/GrandBaie.jpg">
+
+          </div>
+        </div>
+    
+        </div>
+
+        
+    
+    
       </div>
+    </section>
+
+
+<section class="hotel-description-section">
+
+  <div class="hotel-description-container">
+
+    <h2 class="hotel-title">
+      Experience world-class service at 
+      <span>LUX* Grand Baie Resort & Residences</span>
+    </h2>
+
+    <div class="hotel-description-content">
+
+      <p>
+        LUX* Grand Baie Resort & Residences features 4 restaurants, a fitness and wellness centre, a café and 5 bars in Grand Baie. 
+        This property includes a rooftop restaurant with an infinity pool. The accommodation provides a 24-hour front desk and room service for guests.
+      </p>
+
+      <p>
+        Guest rooms are equipped with air conditioning, a flat-screen TV with satellite channels, a coffee machine, 
+        a shower, a hairdryer and a desk. Each unit also comes with a furnished balcony or terrace, automated shutters and curtains, 
+        room control systems, lighting options, USB charging ports and a minibar.
+      </p>
+
+      <p>
+        À la carte menus are available in all restaurants. At <strong>Beach Rouge</strong>, enjoy Mediterranean cuisine 
+        inspired by the Greek isles and the Italian coast. At <strong>Bisou</strong>, the rooftop bar and restaurant, 
+        tapas-style dishes are served in a stylish setting. <strong>Ai KISU</strong>, one of the island's premier dining addresses, 
+        takes you on a culinary journey across Asia.
+      </p>
+
+      <p>
+        Popular points of interest near the accommodation include Grand Baie Village.
+      </p>
 
     </div>
+
   </div>
 
-  <!-- RIGHT PANEL -->
-  <div class="right-panel">
-    <div class="image-grid">
-      <img src="HotelImages/GrandBaie.jpg">
-      <img src="HotelImages/Tamassa.jpeg">
-      <img src="HotelImages/Constance.jpeg">
-      <img src="HotelImages/oberoi.jpeg">
-    </div>
-  </div>
+</section>
 
+
+
+
+
+
+<div class="testimonial-section">
+  <div class="testimonial-wrapper">
+
+      <div class="testimonial-track">
+          <div class="testimonial-card">
+            <div class="testimonial-card">
+              <p class="testimonial-text">
+                "This service is amazing! The team was professional and the experience exceeded my expectations. Highly recommended!"
+              </p>
+              <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Author" class="author-img">
+                <div class="author-info">
+                  <p class="author-name">Priya S.</p>
+                  <p class="author-role">CEO, Example Corp</p>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              “Our experience with GoLux was absolutely amazing! The hotel booking process was smooth, the transport was punctual, and everything was handled professionally. We will definitely book again!”            </p>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Author" class="author-img">
+              <div class="author-info">
+                <p class="author-name">Aisha R.</p>
+                <p class="author-role">CEO, Example Corp</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              “I loved how easy it was to book both accommodation and transport in one place. The team was very responsive and helpful. Highly recommended for anyone visiting Mauritius.”            </p>
+            <div class="testimonial-author">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Author" class="author-img">
+              <div class="author-info">
+                <p class="author-name">Daniel M.</p>
+                <p class="author-role">CEO, Example Corp</p>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <button class="testimonial-btn prev">&#10094;</button>
+      <button class="testimonial-btn next">&#10095;</button>
+
+  </div>
 </div>
+
+
+
+<!-- Off canvas -->
+
+<!-- Off-canvas panel (outside tabs!) -->
+<div class="my-offcanvas" id="offcanvas">
+  <span class="offcanvas-close" id="closeBtn">&times;</span>
+  <h3>Booking Summary</h3>
+  <p id="summary"></p>
+  <p id="price"></p>
+  <button onclick="alert('Booking Confirmed!')">Confirm Booking</button>
+</div>
+
+
+
+
+
+<script src="Testimonial.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+  
+    // ==================== TABS ====================
+    const tabs = document.querySelectorAll(".tab-btn");
+    const contents = document.querySelectorAll(".tab-content");
+  
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(btn => btn.classList.remove("active"));
+        contents.forEach(content => content.classList.remove("active"));
+  
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+  
+    const form = document.getElementById('hotelForm');
+    const offcanvas = document.getElementById('offcanvas');
+    const closeBtn = document.getElementById('closeBtn');
+    const summary = document.getElementById('summary');
+    const priceDisplay = document.getElementById('price');
+    
+    const roomPrices = { standard: 100, deluxe: 150, suite: 250 };
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+    
+      const guestsValue = document.getElementById('guests').value;
+      const roomType = document.getElementById('roomType').value;
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+    
+      if (!guestsValue) return alert("Please select number of guests");
+      if (!roomType) return alert("Please select a room type");
+    
+      const guests = parseInt(guestsValue);
+      const totalPrice = roomPrices[roomType] * guests;
+    
+      summary.innerHTML = `Name: ${firstName} ${lastName}<br>
+                           Guests: ${guests}<br>
+                           Room Type: ${roomType.charAt(0).toUpperCase() + roomType.slice(1)}`;
+    
+      priceDisplay.innerHTML = `<strong>Total Price: $${totalPrice}</strong>`;
+    
+      offcanvas.classList.add('active');
+    });
+    
+    closeBtn.addEventListener('click', () => {
+      offcanvas.classList.remove('active');
+    });
+  });
+  </script>
+
+
+
+<div id="golux-footer"></div>
+<script src="Footer.js"></script>
 
 </body>
 </html>

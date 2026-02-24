@@ -1,7 +1,7 @@
 // Array of hotel objects
 const goluxHotels = [
     { name: "LUX Grand Baie", image: "HotelImages/GrandBaie.jpg", link: "GrandBaie.html" },
-    { name: "Veranda", image: "HotelImages/Veranda.jpg", link: "veranda.html" },
+    { name: "Veranda", image: "HotelImages/Veranda.jpg", link: "Veranda.html" },
     { name: "Riu", image: "HotelImages/Riu.jpeg", link: "riu.html" },
     { name: "Tamassa", image: "HotelImages/Tamassa.jpeg", link: "tamassa.html" },
     { name: "St Regis", image: "HotelImages/StRegis.jpeg", link: "stregis.html" },

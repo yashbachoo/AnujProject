@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Booking</title>
+<link rel="stylesheet" href="Home.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* ===== Page Styles ===== */
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* ===== Transport Gallery ===== */
+.transport-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.transport-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.transport-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* ===== Transport Form ===== */
+.transport-form-container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 40px;
+  gap: 20px;
+}
+
+.transport-form {
+  flex: 1;
+  min-width: 300px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.transport-form h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1b3d4d;
+}
+
+/* Form Rows */
+.transport-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.transport-col-50 {
+  flex: 1;
+}
+
+.transport-col-100 {
+  width: 100%;
+}
+
+.transport-form-group {
+  position: relative;
+}
+
+.transport-form-group input,
+.transport-form-group select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.transport-form-group label {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  color: #999;
+  font-size: 14px;
+  pointer-events: none;
+  background: #fff;
+  padding: 0 4px;
+  transition: 0.3s;
+}
+
+.transport-form-group input:focus + label,
+.transport-form-group input:not(:placeholder-shown) + label,
+.transport-form-group select:focus + label,
+.transport-form-group select:not([value=""]) + label {
+  top: -8px;
+  left: 8px;
+  font-size: 12px;
+  color: #1b3d4d;
+}
+
+/* Submit Button */
+.transport-form button {
+  width: 100%;
+  padding: 14px;
+  background: #1b3d4d;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.transport-form button:hover {
+  background: #224c60;
+}
+
+/* ===== Off-canvas Sidebar ===== */
+.transport-offcanvas {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 350px;
+  height: 100%;
+  background: #fff;
+  padding: 20px;
+  box-shadow: -4px 0 15px rgba(0,0,0,0.3);
+  transition: right 0.3s ease;
+  z-index: 9999;
+}
+
+.transport-offcanvas.active {
+  right: 0;
+}
+
+.transport-offcanvas h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.transport-offcanvas button {
+  background: #1b3d4d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.transport-close {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .transport-row {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+     <!-- Top Navigation Section -->
+     <nav class="navbar navbar-expand-lg golux-navbar">
+        <div class="container-fluid">
+      
+          <!-- Brand -->
+          <a class="navbar-brand golux-navbar-brand" href="#">GoLux</a>
+      
+          <!-- Mobile Toggle -->
+          <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#goluxNavbar"
+            aria-controls="goluxNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+      
+          <!-- Menu + Search -->
+          <div class="collapse navbar-collapse" id="goluxNavbar">
+      
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link golux-navbar-link" href="index.html">Home</a>
+            </li>
+              <li class="nav-item">
+                <a class="nav-link golux-navbar-link" href="Hotel.html">Hotel</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link golux-navbar-link" href="AboutUs.html">About Us</a>
+            </li>
+              <li class="nav-item">
+                <a class="nav-link golux-navbar-link" href="transport.html">Transport</a>
+              </li>
+  
+            </ul>
+      
+            <!-- Search -->
+            <form class="d-flex" id="golux-searchForm">
+              <input 
+                class="form-control golux-search-input"
+                type="search"
+                id="golux-searchInput"
+                placeholder="Search hotel..."
+              />
+              <button class="btn golux-search-btn" type="submit">
+                🔍
+              </button>
+            </form>
+      
+          </div>
+        </div>
+      </nav>
+  
+
+<!-- Transport Gallery -->
+<section class="transport-gallery">
+  <div class="transport-card">
+    <img src="Transport/Taxi.jpg" alt="Car">
+  </div>
+  <div class="transport-card">
+    <img src="Transport/Metro.webp" alt="Bus">
+  </div>
+  <div class="transport-card">
+    <img src="Transport/Scooter.jpeg" alt="Boat">
+  </div>
+  <div class="transport-card">
+    <img src="Transport/Coaster.jpg" alt="Plane">
+  </div>
+</section>
+
+<!-- Transport Booking Form -->
+<section class="transport-form-container">
+  <form class="transport-form" id="transportForm">
+    <h2>Transport Booking</h2>
+
+    <div class="transport-row">
+      <div class="transport-col-50 transport-form-group">
+        <input type="text" id="firstName" placeholder=" " required>
+        <label for="firstName">First Name</label>
+      </div>
+      <div class="transport-col-50 transport-form-group">
+        <input type="text" id="lastName" placeholder=" " required>
+        <label for="lastName">Last Name</label>
+      </div>
+    </div>
+
+    <div class="transport-row">
+      <div class="transport-col-50 transport-form-group">
+        <input type="email" id="email" placeholder=" " required>
+        <label for="email">Email</label>
+      </div>
+      <div class="transport-col-50 transport-form-group">
+        <input type="tel" id="phone" placeholder=" " required>
+        <label for="phone">Phone</label>
+      </div>
+    </div>
+
+    <div class="transport-row">
+      <div class="transport-col-50 transport-form-group">
+        <select id="transportType" required>
+          <option value="" disabled selected></option>
+          <option value="car">Car</option>
+          <option value="bus">Bus</option>
+          <option value="boat">Boat</option>
+          <option value="plane">Plane</option>
+        </select>
+        <label for="transportType">Transport Type</label>
+      </div>
+      <div class="transport-col-50 transport-form-group">
+        <input type="number" id="distance" placeholder="Distance (km)" required>
+        <label for="distance">Distance (km)</label>
+      </div>
+    </div>
+
+    <div class="transport-col-100 transport-form-group">
+      <button type="submit">Calculate Fee</button>
+    </div>
+
+  </form>
+
+
+</section>
+
+<!-- Off-canvas summary -->
+<div class="transport-offcanvas" id="transportOffcanvas">
+  <span class="transport-close" id="closeTransport">&times;</span>
+  <h3>Booking Summary</h3>
+  <p id="summaryTransport"></p>
+  <p id="feeTransport"></p>
+  <button onclick="alert('Transport booking confirmed!')">Confirm Booking</button>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('transportForm');
+  const offcanvas = document.getElementById('transportOffcanvas');
+  const closeBtn = document.getElementById('closeTransport');
+  const summary = document.getElementById('summaryTransport');
+  const feeDisplay = document.getElementById('feeTransport');
+
+  // fees per km in MUR
+  const fees = { car: 50, bus: 30, boat: 80, plane: 150 };
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const transport = document.getElementById('transportType').value;
+    const distance = parseFloat(document.getElementById('distance').value);
+    const firstName = document.getElementById('firstName').value;
+    const lastName = document.getElementById('lastName').value;
+
+    if (!transport || !distance) return alert("Please fill all fields");
+
+    const totalFee = fees[transport] * distance;
+
+    summary.innerHTML = `Name: ${firstName} ${lastName}<br>
+                         Transport: ${transport.charAt(0).toUpperCase() + transport.slice(1)}<br>
+                         Distance: ${distance} km`;
+
+    feeDisplay.innerHTML = `<strong>Total Fee: MUR ${totalFee}</strong>`;
+
+    offcanvas.classList.add('active');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    offcanvas.classList.remove('active');
+  });
+});
+</script>
+
+<div id="golux-footer"></div>
+<script src="Footer.js"></script>
+
+</body>
+</html>
